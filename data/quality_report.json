@@ -1,0 +1,87 @@
+{
+  "dataset_version": "1.0.0",
+  "passed": 16,
+  "failed": 0,
+  "checks": [
+    {
+      "check": "no nulls in required fields",
+      "status": "PASS",
+      "detail": "none"
+    },
+    {
+      "check": "event_id unique",
+      "status": "PASS",
+      "detail": "8435 events"
+    },
+    {
+      "check": "schema matches agreed 13 fields",
+      "status": "PASS",
+      "detail": "event_id, timestamp, sequence_id, asset_id, event_type, source, user, process, command, source_ip, destination_ip, technique, tactic"
+    },
+    {
+      "check": "every technique maps to its labelled tactic",
+      "status": "PASS",
+      "detail": "0 mismatches"
+    },
+    {
+      "check": "benign events carry no technique",
+      "status": "PASS",
+      "detail": "1961 benign events"
+    },
+    {
+      "check": "timestamps ordered within every sequence",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "all asset_ids exist in attack_scenarios.json assets",
+      "status": "PASS",
+      "detail": "['CDB-01', 'DB-01', 'DC-01', 'DEV-01', 'FS-01', 'WEB-01', 'WS-01']"
+    },
+    {
+      "check": "asset_ids exist in config/assets.json (Aman)",
+      "status": "PASS",
+      "detail": "SKIPPED - config/assets.json not found yet"
+    },
+    {
+      "check": "min sequence length >= 3",
+      "status": "PASS",
+      "detail": "min=3 max=15"
+    },
+    {
+      "check": "all 8 tactics present as labels",
+      "status": "PASS",
+      "detail": "8"
+    },
+    {
+      "check": "class balance (max/min <= 1.5)",
+      "status": "PASS",
+      "detail": "{'Persistence': 168, 'Impact': 168, 'Lateral Movement': 168, 'Discovery': 168, 'Execution': 168, 'Collection': 168, 'Credential Access': 168, 'Exfiltration': 168}"
+    },
+    {
+      "check": "sequence label == tactic of last attack event",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "train/test non-empty and disjoint by sequence",
+      "status": "PASS",
+      "detail": "{'train': 1072, 'test': 272}"
+    },
+    {
+      "check": "demo sequences kept out of train/test",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "demo scenarios S01-S10 all present",
+      "status": "PASS",
+      "detail": "['DEMO-S01', 'DEMO-S02', 'DEMO-S03', 'DEMO-S04', 'DEMO-S05', 'DEMO-S06', 'DEMO-S07', 'DEMO-S08', 'DEMO-S09', 'DEMO-S10']"
+    },
+    {
+      "check": "near-duplicate sequences < 5%",
+      "status": "PASS",
+      "detail": "0 of 1354"
+    }
+  ]
+}

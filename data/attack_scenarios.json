@@ -1,0 +1,561 @@
+{
+  "dataset_version": "1.0.0",
+  "note": "asset criticality_hint is only a suggestion; Aman's config/assets.json is the source of truth for criticality. expected_priority comes from the project report's demonstration table.",
+  "assets": [
+    {
+      "asset_id": "WS-01",
+      "name": "Employee Workstation",
+      "hostname": "ws-01.corp.local",
+      "ip": "10.10.20.11",
+      "criticality_hint": 2,
+      "typical_users": [
+        "CORP\\jdoe",
+        "CORP\\asmith",
+        "CORP\\rpatel"
+      ]
+    },
+    {
+      "asset_id": "DEV-01",
+      "name": "Development/Test VM",
+      "hostname": "dev-01.corp.local",
+      "ip": "10.10.30.21",
+      "criticality_hint": 1,
+      "typical_users": [
+        "CORP\\devops1",
+        "CORP\\tester2",
+        "CORP\\jdoe"
+      ]
+    },
+    {
+      "asset_id": "WEB-01",
+      "name": "Production Web Server",
+      "hostname": "web-01.corp.local",
+      "ip": "10.10.10.5",
+      "criticality_hint": 3,
+      "typical_users": [
+        "CORP\\svc_web",
+        "CORP\\adm.ops"
+      ]
+    },
+    {
+      "asset_id": "FS-01",
+      "name": "File Server",
+      "hostname": "fs-01.corp.local",
+      "ip": "10.10.10.15",
+      "criticality_hint": 3,
+      "typical_users": [
+        "CORP\\svc_files",
+        "CORP\\adm.ops",
+        "CORP\\mkhan"
+      ]
+    },
+    {
+      "asset_id": "DB-01",
+      "name": "Database Server",
+      "hostname": "db-01.corp.local",
+      "ip": "10.10.10.25",
+      "criticality_hint": 3,
+      "typical_users": [
+        "CORP\\svc_sql",
+        "CORP\\adm.dba"
+      ]
+    },
+    {
+      "asset_id": "CDB-01",
+      "name": "Critical Database",
+      "hostname": "cdb-01.corp.local",
+      "ip": "10.10.10.30",
+      "criticality_hint": 4,
+      "typical_users": [
+        "CORP\\svc_sql",
+        "CORP\\adm.dba"
+      ]
+    },
+    {
+      "asset_id": "DC-01",
+      "name": "Domain Controller",
+      "hostname": "dc-01.corp.local",
+      "ip": "10.10.10.2",
+      "criticality_hint": 4,
+      "typical_users": [
+        "CORP\\administrator",
+        "CORP\\adm.ops"
+      ]
+    }
+  ],
+  "attacker_infrastructure": {
+    "external_ip_ranges": [
+      "203.0.113.0/24",
+      "198.51.100.0/24"
+    ],
+    "internal_pivot_ips": [
+      "10.10.20.45",
+      "10.10.20.67",
+      "10.10.20.88"
+    ]
+  },
+  "training_chains": {
+    "Execution": [
+      [
+        "Execution"
+      ],
+      [
+        "Execution",
+        "Execution"
+      ]
+    ],
+    "Persistence": [
+      [
+        "Execution",
+        "Persistence"
+      ],
+      [
+        "Execution",
+        "Execution",
+        "Persistence"
+      ],
+      [
+        "Execution",
+        "Discovery",
+        "Persistence"
+      ]
+    ],
+    "Credential Access": [
+      [
+        "Execution",
+        "Credential Access"
+      ],
+      [
+        "Execution",
+        "Discovery",
+        "Credential Access"
+      ],
+      [
+        "Execution",
+        "Persistence",
+        "Credential Access"
+      ],
+      [
+        "Execution",
+        "Discovery",
+        "Persistence",
+        "Credential Access"
+      ]
+    ],
+    "Discovery": [
+      [
+        "Execution",
+        "Discovery"
+      ],
+      [
+        "Execution",
+        "Discovery",
+        "Discovery"
+      ],
+      [
+        "Execution",
+        "Persistence",
+        "Discovery"
+      ]
+    ],
+    "Lateral Movement": [
+      [
+        "Execution",
+        "Discovery",
+        "Lateral Movement"
+      ],
+      [
+        "Execution",
+        "Credential Access",
+        "Lateral Movement"
+      ],
+      [
+        "Execution",
+        "Discovery",
+        "Credential Access",
+        "Lateral Movement"
+      ],
+      [
+        "Execution",
+        "Persistence",
+        "Credential Access",
+        "Lateral Movement"
+      ]
+    ],
+    "Collection": [
+      [
+        "Execution",
+        "Discovery",
+        "Collection"
+      ],
+      [
+        "Execution",
+        "Lateral Movement",
+        "Collection"
+      ],
+      [
+        "Execution",
+        "Credential Access",
+        "Lateral Movement",
+        "Collection"
+      ],
+      [
+        "Execution",
+        "Discovery",
+        "Credential Access",
+        "Lateral Movement",
+        "Collection"
+      ]
+    ],
+    "Exfiltration": [
+      [
+        "Execution",
+        "Collection",
+        "Exfiltration"
+      ],
+      [
+        "Execution",
+        "Discovery",
+        "Collection",
+        "Exfiltration"
+      ],
+      [
+        "Execution",
+        "Credential Access",
+        "Lateral Movement",
+        "Collection",
+        "Exfiltration"
+      ]
+    ],
+    "Impact": [
+      [
+        "Execution",
+        "Impact"
+      ],
+      [
+        "Execution",
+        "Credential Access",
+        "Lateral Movement",
+        "Impact"
+      ],
+      [
+        "Execution",
+        "Persistence",
+        "Lateral Movement",
+        "Impact"
+      ],
+      [
+        "Execution",
+        "Discovery",
+        "Collection",
+        "Exfiltration",
+        "Impact"
+      ]
+    ]
+  },
+  "demo_scenarios": [
+    {
+      "scenario_id": "S01",
+      "sequence_id": "DEMO-S01",
+      "name": "Macro-document execution on a workstation",
+      "asset_id": "WS-01",
+      "user": "CORP\\jdoe",
+      "final_tactic": "Execution",
+      "expected_priority": "Medium",
+      "events": [
+        {
+          "benign": 0
+        },
+        {
+          "technique": "T1204.002",
+          "template": 0
+        },
+        {
+          "technique": "T1059.001",
+          "template": 1
+        }
+      ]
+    },
+    {
+      "scenario_id": "S02",
+      "sequence_id": "DEMO-S02",
+      "name": "Credential dumping from LSASS on a workstation",
+      "asset_id": "WS-01",
+      "user": "CORP\\asmith",
+      "final_tactic": "Credential Access",
+      "expected_priority": "High",
+      "events": [
+        {
+          "benign": 0
+        },
+        {
+          "technique": "T1204.002",
+          "template": 0
+        },
+        {
+          "technique": "T1059.001",
+          "template": 0
+        },
+        {
+          "technique": "T1082",
+          "template": 0
+        },
+        {
+          "technique": "T1003.001",
+          "template": 0
+        }
+      ]
+    },
+    {
+      "scenario_id": "S03",
+      "sequence_id": "DEMO-S03",
+      "name": "NTDS credential theft on the domain controller",
+      "asset_id": "DC-01",
+      "user": "CORP\\adm.ops",
+      "final_tactic": "Credential Access",
+      "expected_priority": "Critical",
+      "events": [
+        {
+          "technique": "T1059.001",
+          "template": 1
+        },
+        {
+          "technique": "T1087.002",
+          "template": 1
+        },
+        {
+          "benign": 5
+        },
+        {
+          "technique": "T1558.003",
+          "template": 0
+        },
+        {
+          "technique": "T1003.003",
+          "template": 0
+        }
+      ]
+    },
+    {
+      "scenario_id": "S04",
+      "sequence_id": "DEMO-S04",
+      "name": "Network and account discovery on a dev VM",
+      "asset_id": "DEV-01",
+      "user": "CORP\\devops1",
+      "final_tactic": "Discovery",
+      "expected_priority": "Low",
+      "events": [
+        {
+          "benign": 1
+        },
+        {
+          "technique": "T1059.003",
+          "template": 0
+        },
+        {
+          "technique": "T1082",
+          "template": 1
+        },
+        {
+          "technique": "T1087.002",
+          "template": 0
+        },
+        {
+          "technique": "T1046",
+          "template": 0
+        }
+      ]
+    },
+    {
+      "scenario_id": "S05",
+      "sequence_id": "DEMO-S05",
+      "name": "SMB lateral movement to the file server",
+      "asset_id": "FS-01",
+      "user": "CORP\\mkhan",
+      "final_tactic": "Lateral Movement",
+      "expected_priority": "High",
+      "events": [
+        {
+          "technique": "T1204.002",
+          "template": 1
+        },
+        {
+          "technique": "T1059.001",
+          "template": 0
+        },
+        {
+          "technique": "T1003.001",
+          "template": 1
+        },
+        {
+          "technique": "T1550.002",
+          "template": 0
+        },
+        {
+          "technique": "T1021.002",
+          "template": 0
+        }
+      ]
+    },
+    {
+      "scenario_id": "S06",
+      "sequence_id": "DEMO-S06",
+      "name": "RDP lateral movement to the domain controller",
+      "asset_id": "DC-01",
+      "user": "CORP\\adm.ops",
+      "final_tactic": "Lateral Movement",
+      "expected_priority": "Critical",
+      "events": [
+        {
+          "technique": "T1059.001",
+          "template": 1
+        },
+        {
+          "technique": "T1018",
+          "template": 0
+        },
+        {
+          "technique": "T1003.001",
+          "template": 0
+        },
+        {
+          "benign": 7
+        },
+        {
+          "technique": "T1021.001",
+          "template": 0
+        }
+      ]
+    },
+    {
+      "scenario_id": "S07",
+      "sequence_id": "DEMO-S07",
+      "name": "Bulk data collection from the database server",
+      "asset_id": "DB-01",
+      "user": "CORP\\svc_sql",
+      "final_tactic": "Collection",
+      "expected_priority": "High",
+      "events": [
+        {
+          "benign": 0
+        },
+        {
+          "technique": "T1059.001",
+          "template": 0
+        },
+        {
+          "technique": "T1550.002",
+          "template": 1
+        },
+        {
+          "technique": "T1213",
+          "template": 0
+        },
+        {
+          "technique": "T1560.001",
+          "template": 0
+        }
+      ]
+    },
+    {
+      "scenario_id": "S08",
+      "sequence_id": "DEMO-S08",
+      "name": "Data exfiltration from the database server",
+      "asset_id": "DB-01",
+      "user": "CORP\\adm.dba",
+      "final_tactic": "Exfiltration",
+      "expected_priority": "Critical",
+      "events": [
+        {
+          "technique": "T1059.001",
+          "template": 1
+        },
+        {
+          "technique": "T1213",
+          "template": 1
+        },
+        {
+          "technique": "T1560.001",
+          "template": 0
+        },
+        {
+          "technique": "T1567.002",
+          "template": 0
+        },
+        {
+          "technique": "T1048.003",
+          "template": 0
+        }
+      ]
+    },
+    {
+      "scenario_id": "S09",
+      "sequence_id": "DEMO-S09",
+      "name": "Ransomware-style impact on the production web server",
+      "asset_id": "WEB-01",
+      "user": "CORP\\adm.ops",
+      "final_tactic": "Impact",
+      "expected_priority": "Critical",
+      "events": [
+        {
+          "technique": "T1059.003",
+          "template": 1
+        },
+        {
+          "technique": "T1003.001",
+          "template": 1
+        },
+        {
+          "technique": "T1021.002",
+          "template": 1
+        },
+        {
+          "technique": "T1490",
+          "template": 0
+        },
+        {
+          "technique": "T1486",
+          "template": 0
+        }
+      ]
+    },
+    {
+      "scenario_id": "S10",
+      "sequence_id": "DEMO-S10",
+      "name": "Destructive impact on the critical database",
+      "asset_id": "CDB-01",
+      "user": "CORP\\adm.dba",
+      "final_tactic": "Impact",
+      "expected_priority": "Critical",
+      "events": [
+        {
+          "technique": "T1059.001",
+          "template": 0
+        },
+        {
+          "technique": "T1087.002",
+          "template": 1
+        },
+        {
+          "technique": "T1213",
+          "template": 0
+        },
+        {
+          "benign": 6
+        },
+        {
+          "technique": "T1489",
+          "template": 0
+        },
+        {
+          "technique": "T1490",
+          "template": 1
+        },
+        {
+          "technique": "T1486",
+          "template": 1
+        }
+      ]
+    }
+  ]
+}

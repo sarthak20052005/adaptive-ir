@@ -1,0 +1,21 @@
+{
+  "dataset_version": "1.0.0",
+  "seed": 42,
+  "per_combo": 24,
+  "ambiguity": 0.12,
+  "n_training_sequences": 1344,
+  "n_raw_events": 8385,
+  "n_demo_sequences": 10,
+  "n_demo_events": 50,
+  "sha256": {
+    "raw_events.csv": "b18835b452998fa5d5f22f619a3cae508d9a1b4909fe4432d127f448eb34a1f1",
+    "demo_events.csv": "c3a2be59a6f8e83d74ea032458e700d1660cf51c3e1ec014aea5717f1dc3b106",
+    "sequences.csv": "80acd14295e4e4e6249cfa355cbe057ef535353f57ab5dbfbe31bc4962e464d7"
+  },
+  "n_sequences_csv_rows": 1354,
+  "split_counts": {
+    "train": 1072,
+    "test": 272,
+    "demo": 10
+  }
+}
