@@ -1,0 +1,11 @@
+incident_id,actual_tactic,predicted_tactic,confidence,top2_tactic,top2_confidence,correct
+DEMO-S01,Execution,Execution,0.885,Discovery,0.0725,True
+DEMO-S02,Credential Access,Credential Access,0.6925,Persistence,0.1375,True
+DEMO-S03,Credential Access,Discovery,0.42,Credential Access,0.4175,False
+DEMO-S04,Discovery,Discovery,0.7,Execution,0.15,True
+DEMO-S05,Lateral Movement,Lateral Movement,0.575,Collection,0.2475,True
+DEMO-S06,Lateral Movement,Lateral Movement,0.75,Collection,0.095,True
+DEMO-S07,Collection,Collection,0.475,Lateral Movement,0.2875,True
+DEMO-S08,Exfiltration,Exfiltration,0.795,Impact,0.135,True
+DEMO-S09,Impact,Impact,0.53,Lateral Movement,0.18,True
+DEMO-S10,Impact,Impact,0.5675,Collection,0.2175,True

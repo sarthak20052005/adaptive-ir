@@ -1,0 +1,23 @@
+{
+  "accuracy": 0.7426470588235294,
+  "macro_precision": 0.7475979262672812,
+  "macro_recall": 0.7426470588235294,
+  "macro_f1": 0.7385192398093147,
+  "top2_accuracy": 0.8492647058823529,
+  "train_time_sec": 1.9281058000005942,
+  "test_inference_total_sec": 0.40426149999984773,
+  "test_inference_avg_ms": 1.4862555147053225,
+  "n_train": 1072,
+  "n_test": 272,
+  "n_features": 27,
+  "classes": [
+    "Collection",
+    "Credential Access",
+    "Discovery",
+    "Execution",
+    "Exfiltration",
+    "Impact",
+    "Lateral Movement",
+    "Persistence"
+  ]
+}

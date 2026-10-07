@@ -1,0 +1,97 @@
+{
+  "demo_accuracy": 0.9,
+  "correct": 9,
+  "total": 10,
+  "predictions": [
+    {
+      "incident_id": "DEMO-S01",
+      "actual_tactic": "Execution",
+      "predicted_tactic": "Execution",
+      "confidence": 0.885,
+      "top2_tactic": "Discovery",
+      "top2_confidence": 0.0725,
+      "correct": true
+    },
+    {
+      "incident_id": "DEMO-S02",
+      "actual_tactic": "Credential Access",
+      "predicted_tactic": "Credential Access",
+      "confidence": 0.6925,
+      "top2_tactic": "Persistence",
+      "top2_confidence": 0.1375,
+      "correct": true
+    },
+    {
+      "incident_id": "DEMO-S03",
+      "actual_tactic": "Credential Access",
+      "predicted_tactic": "Discovery",
+      "confidence": 0.42,
+      "top2_tactic": "Credential Access",
+      "top2_confidence": 0.4175,
+      "correct": false
+    },
+    {
+      "incident_id": "DEMO-S04",
+      "actual_tactic": "Discovery",
+      "predicted_tactic": "Discovery",
+      "confidence": 0.7,
+      "top2_tactic": "Execution",
+      "top2_confidence": 0.15,
+      "correct": true
+    },
+    {
+      "incident_id": "DEMO-S05",
+      "actual_tactic": "Lateral Movement",
+      "predicted_tactic": "Lateral Movement",
+      "confidence": 0.575,
+      "top2_tactic": "Collection",
+      "top2_confidence": 0.2475,
+      "correct": true
+    },
+    {
+      "incident_id": "DEMO-S06",
+      "actual_tactic": "Lateral Movement",
+      "predicted_tactic": "Lateral Movement",
+      "confidence": 0.75,
+      "top2_tactic": "Collection",
+      "top2_confidence": 0.095,
+      "correct": true
+    },
+    {
+      "incident_id": "DEMO-S07",
+      "actual_tactic": "Collection",
+      "predicted_tactic": "Collection",
+      "confidence": 0.475,
+      "top2_tactic": "Lateral Movement",
+      "top2_confidence": 0.2875,
+      "correct": true
+    },
+    {
+      "incident_id": "DEMO-S08",
+      "actual_tactic": "Exfiltration",
+      "predicted_tactic": "Exfiltration",
+      "confidence": 0.795,
+      "top2_tactic": "Impact",
+      "top2_confidence": 0.135,
+      "correct": true
+    },
+    {
+      "incident_id": "DEMO-S09",
+      "actual_tactic": "Impact",
+      "predicted_tactic": "Impact",
+      "confidence": 0.53,
+      "top2_tactic": "Lateral Movement",
+      "top2_confidence": 0.18,
+      "correct": true
+    },
+    {
+      "incident_id": "DEMO-S10",
+      "actual_tactic": "Impact",
+      "predicted_tactic": "Impact",
+      "confidence": 0.5675,
+      "top2_tactic": "Collection",
+      "top2_confidence": 0.2175,
+      "correct": true
+    }
+  ]
+}

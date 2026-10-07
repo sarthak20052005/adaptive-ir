@@ -1,0 +1,63 @@
+{
+  "Collection": {
+    "precision": 0.84,
+    "recall": 0.6176470588235294,
+    "f1-score": 0.711864406779661,
+    "support": 34.0
+  },
+  "Credential Access": {
+    "precision": 0.8214285714285714,
+    "recall": 0.6764705882352942,
+    "f1-score": 0.7419354838709677,
+    "support": 34.0
+  },
+  "Discovery": {
+    "precision": 0.5714285714285714,
+    "recall": 0.5882352941176471,
+    "f1-score": 0.5797101449275363,
+    "support": 34.0
+  },
+  "Execution": {
+    "precision": 0.7333333333333333,
+    "recall": 0.9705882352941176,
+    "f1-score": 0.8354430379746836,
+    "support": 34.0
+  },
+  "Exfiltration": {
+    "precision": 0.7380952380952381,
+    "recall": 0.9117647058823529,
+    "f1-score": 0.8157894736842105,
+    "support": 34.0
+  },
+  "Impact": {
+    "precision": 0.7741935483870968,
+    "recall": 0.7058823529411765,
+    "f1-score": 0.7384615384615385,
+    "support": 34.0
+  },
+  "Lateral Movement": {
+    "precision": 0.8571428571428571,
+    "recall": 0.8823529411764706,
+    "f1-score": 0.8695652173913043,
+    "support": 34.0
+  },
+  "Persistence": {
+    "precision": 0.6451612903225806,
+    "recall": 0.5882352941176471,
+    "f1-score": 0.6153846153846154,
+    "support": 34.0
+  },
+  "accuracy": 0.7426470588235294,
+  "macro avg": {
+    "precision": 0.7475979262672812,
+    "recall": 0.7426470588235294,
+    "f1-score": 0.7385192398093147,
+    "support": 272.0
+  },
+  "weighted avg": {
+    "precision": 0.747597926267281,
+    "recall": 0.7426470588235294,
+    "f1-score": 0.7385192398093148,
+    "support": 272.0
+  }
+}
