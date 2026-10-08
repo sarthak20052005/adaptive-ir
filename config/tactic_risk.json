@@ -1,0 +1,10 @@
+{
+    "Execution": 0.50,
+    "Persistence": 0.60,
+    "Credential Access": 0.80,
+    "Discovery": 0.35,
+    "Lateral Movement": 0.85,
+    "Collection": 0.65,
+    "Exfiltration": 0.90,
+    "Impact": 1.00
+}

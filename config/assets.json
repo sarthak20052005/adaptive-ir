@@ -1,0 +1,34 @@
+{
+    "DEV-VM-01": {
+        "name": "Development VM",
+        "criticality": 1
+    },
+    "WORKSTATION-01": {
+        "name": "Employee Workstation",
+        "criticality": 2
+    },
+    "FILE-SERVER-01": {
+        "name": "File Server",
+        "criticality": 3
+    },
+    "DB-SERVER-01": {
+        "name": "Database Server",
+        "criticality": 3
+    },
+    "PROD-WEB-01": {
+        "name": "Production Web Server",
+        "criticality": 3
+    },
+    "DOMAIN-CONTROLLER-01": {
+        "name": "Domain Controller",
+        "criticality": 4
+    },
+    "PROD-SERVER-01": {
+        "name": "Production Server",
+        "criticality": 4
+    },
+    "CRITICAL-DB-01": {
+        "name": "Critical Database",
+        "criticality": 4
+    }
+}
