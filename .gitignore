@@ -14,3 +14,5 @@ Thumbs.db
 # Secrets (never commit these)
 .env
 *.key
+
+*.zip
