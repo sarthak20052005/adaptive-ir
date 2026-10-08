@@ -1,0 +1,9 @@
+{
+    "WS-01": "WORKSTATION-01",
+    "DC-01": "DOMAIN-CONTROLLER-01",
+    "DEV-01": "DEV-VM-01",
+    "FS-01": "FILE-SERVER-01",
+    "DB-01": "DB-SERVER-01",
+    "WEB-01": "PROD-WEB-01",
+    "CDB-01": "CRITICAL-DB-01"
+}
