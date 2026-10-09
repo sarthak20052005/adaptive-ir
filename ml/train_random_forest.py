@@ -7,7 +7,7 @@ import pandas as pd
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import (
     accuracy_score, precision_recall_fscore_support,
-    classification_report, top_k_accuracy_score
+    classification_report, top_k_accuracy_score, confusion_matrix
 )
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -87,6 +87,21 @@ results = {
 )
 (RESULTS_DIR / "classification_report.json").write_text(
     json.dumps(report, indent=2), encoding="utf-8"
+)
+
+# Confusion matrix as numbers (the dashboard renders it as a heatmap).
+labels = list(model.classes_)
+matrix = confusion_matrix(y_test, pred, labels=labels)
+(RESULTS_DIR / "confusion_matrix.json").write_text(
+    json.dumps(
+        {
+            "labels": labels,
+            "matrix": matrix.tolist(),
+            "n_test": int(len(y_test)),
+        },
+        indent=2,
+    ),
+    encoding="utf-8",
 )
 
 print("\n=== RANDOM FOREST TRAINING COMPLETE ===")

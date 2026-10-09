@@ -1,0 +1,298 @@
+{
+    "Credential Access": [
+        {
+            "action_name": "Collect authentication logs",
+            "description": "Collect authentication and session logs from affected hosts",
+            "priority": "HIGH",
+            "requires_approval": false,
+            "severity": "medium"
+        },
+        {
+            "action_name": "Review suspicious account activity",
+            "description": "Review account login patterns and privilege usage",
+            "priority": "HIGH",
+            "requires_approval": false,
+            "severity": "medium"
+        },
+        {
+            "action_name": "Revoke suspicious sessions",
+            "description": "Revoke active sessions associated with suspicious activity",
+            "priority": "CRITICAL",
+            "requires_approval": true,
+            "severity": "high"
+        },
+        {
+            "action_name": "Disable compromised account",
+            "description": "Temporarily disable potentially compromised accounts",
+            "priority": "CRITICAL",
+            "requires_approval": true,
+            "severity": "high"
+        },
+        {
+            "action_name": "Search for credential-related indicators",
+            "description": "Search for credential dumps or related IOCs",
+            "priority": "HIGH",
+            "requires_approval": false,
+            "severity": "medium"
+        },
+        {
+            "action_name": "Escalate to SOC lead",
+            "description": "Escalate incident to SOC lead for further investigation",
+            "priority": "CRITICAL",
+            "requires_approval": false,
+            "severity": "high"
+        }
+    ],
+    "Discovery": [
+        {
+            "action_name": "Collect endpoint telemetry",
+            "description": "Collect process, network and system telemetry",
+            "priority": "MEDIUM",
+            "requires_approval": false,
+            "severity": "low"
+        },
+        {
+            "action_name": "Review process activity",
+            "description": "Investigate running processes and command execution",
+            "priority": "MEDIUM",
+            "requires_approval": false,
+            "severity": "low"
+        },
+        {
+            "action_name": "Search for reconnaissance indicators",
+            "description": "Search for network scanning or enumeration activity",
+            "priority": "MEDIUM",
+            "requires_approval": false,
+            "severity": "low"
+        },
+        {
+            "action_name": "Investigate affected host",
+            "description": "Perform detailed host investigation",
+            "priority": "HIGH",
+            "requires_approval": false,
+            "severity": "medium"
+        }
+    ],
+    "Lateral Movement": [
+        {
+            "action_name": "Review authentication events",
+            "description": "Review authentication logs for lateral movement patterns",
+            "priority": "HIGH",
+            "requires_approval": false,
+            "severity": "medium"
+        },
+        {
+            "action_name": "Investigate source and destination hosts",
+            "description": "Analyze involved hosts for signs of compromise",
+            "priority": "HIGH",
+            "requires_approval": false,
+            "severity": "medium"
+        },
+        {
+            "action_name": "Revoke suspicious sessions",
+            "description": "Terminate suspicious remote access sessions",
+            "priority": "CRITICAL",
+            "requires_approval": true,
+            "severity": "high"
+        },
+        {
+            "action_name": "Isolate affected endpoint where appropriate",
+            "description": "Consider isolating compromised endpoints",
+            "priority": "CRITICAL",
+            "requires_approval": true,
+            "severity": "high"
+        },
+        {
+            "action_name": "Search for related lateral movement indicators",
+            "description": "Search for SMB, RDP or other lateral movement IOCs",
+            "priority": "HIGH",
+            "requires_approval": false,
+            "severity": "medium"
+        }
+    ],
+    "Collection": [
+        {
+            "action_name": "Identify accessed data",
+            "description": "Determine what data may have been accessed or staged",
+            "priority": "HIGH",
+            "requires_approval": false,
+            "severity": "medium"
+        },
+        {
+            "action_name": "Preserve forensic evidence",
+            "description": "Preserve relevant logs and artifacts for investigation",
+            "priority": "HIGH",
+            "requires_approval": false,
+            "severity": "high"
+        },
+        {
+            "action_name": "Review file access activity",
+            "description": "Analyze file access patterns and timestamps",
+            "priority": "HIGH",
+            "requires_approval": false,
+            "severity": "medium"
+        },
+        {
+            "action_name": "Investigate data staging",
+            "description": "Look for signs of data staging or exfiltration preparation",
+            "priority": "HIGH",
+            "requires_approval": false,
+            "severity": "medium"
+        }
+    ],
+    "Impact": [
+        {
+            "action_name": "Isolate affected endpoint where operationally safe",
+            "description": "Isolate systems to prevent further impact",
+            "priority": "CRITICAL",
+            "requires_approval": true,
+            "severity": "high"
+        },
+        {
+            "action_name": "Preserve forensic evidence",
+            "description": "Preserve evidence before recovery actions",
+            "priority": "CRITICAL",
+            "requires_approval": false,
+            "severity": "high"
+        },
+        {
+            "action_name": "Identify affected services",
+            "description": "Identify impacted business services and dependencies",
+            "priority": "CRITICAL",
+            "requires_approval": false,
+            "severity": "high"
+        },
+        {
+            "action_name": "Escalate incident",
+            "description": "Escalate to management and relevant stakeholders",
+            "priority": "CRITICAL",
+            "requires_approval": false,
+            "severity": "high"
+        },
+        {
+            "action_name": "Initiate recovery procedure",
+            "description": "Follow established recovery procedures",
+            "priority": "CRITICAL",
+            "requires_approval": true,
+            "severity": "high"
+        }
+    ],
+    "Execution": [
+        {
+            "action_name": "Collect process execution telemetry",
+            "description": "Collect detailed process and command execution logs",
+            "priority": "HIGH",
+            "requires_approval": false,
+            "severity": "medium"
+        },
+        {
+            "action_name": "Investigate parent-child process relationship",
+            "description": "Analyze process tree to identify malicious execution chain",
+            "priority": "HIGH",
+            "requires_approval": false,
+            "severity": "medium"
+        },
+        {
+            "action_name": "Review command-line activity",
+            "description": "Analyze suspicious command line arguments",
+            "priority": "HIGH",
+            "requires_approval": false,
+            "severity": "medium"
+        },
+        {
+            "action_name": "Isolate endpoint if malicious execution is confirmed",
+            "description": "Contain execution by isolating affected endpoint",
+            "priority": "CRITICAL",
+            "requires_approval": true,
+            "severity": "high"
+        }
+    ],
+    "Persistence": [
+        {
+            "action_name": "Collect persistence telemetry",
+            "description": "Collect registry, scheduled task and service change logs",
+            "priority": "HIGH",
+            "requires_approval": false,
+            "severity": "medium"
+        },
+        {
+            "action_name": "Review persistence mechanisms",
+            "description": "Review auto-start entries, tasks and services for malicious additions",
+            "priority": "HIGH",
+            "requires_approval": false,
+            "severity": "medium"
+        },
+        {
+            "action_name": "Hunt for related persistence indicators",
+            "description": "Search for related persistence artifacts across the estate",
+            "priority": "HIGH",
+            "requires_approval": false,
+            "severity": "medium"
+        },
+        {
+            "action_name": "Disable malicious persistence mechanism",
+            "description": "Disable the malicious auto-start, task or service",
+            "priority": "CRITICAL",
+            "requires_approval": true,
+            "severity": "high"
+        },
+        {
+            "action_name": "Revoke compromised account credentials",
+            "description": "Revoke credentials abused to establish persistence",
+            "priority": "CRITICAL",
+            "requires_approval": true,
+            "severity": "high"
+        },
+        {
+            "action_name": "Escalate to SOC lead",
+            "description": "Escalate incident to SOC lead for further investigation",
+            "priority": "CRITICAL",
+            "requires_approval": false,
+            "severity": "high"
+        }
+    ],
+    "Exfiltration": [
+        {
+            "action_name": "Collect network egress logs",
+            "description": "Collect firewall, proxy and DNS logs for outbound traffic",
+            "priority": "HIGH",
+            "requires_approval": false,
+            "severity": "medium"
+        },
+        {
+            "action_name": "Search for large data transfers",
+            "description": "Search for unusual outbound volume or archive activity",
+            "priority": "HIGH",
+            "requires_approval": false,
+            "severity": "medium"
+        },
+        {
+            "action_name": "Identify exposed data",
+            "description": "Determine which data may have left the environment",
+            "priority": "HIGH",
+            "requires_approval": false,
+            "severity": "medium"
+        },
+        {
+            "action_name": "Block suspicious external destination",
+            "description": "Block the suspicious external destination at the network edge",
+            "priority": "CRITICAL",
+            "requires_approval": true,
+            "severity": "high"
+        },
+        {
+            "action_name": "Isolate affected host if exfiltration is confirmed",
+            "description": "Contain the host to stop further data transfer",
+            "priority": "CRITICAL",
+            "requires_approval": true,
+            "severity": "high"
+        },
+        {
+            "action_name": "Escalate incident",
+            "description": "Escalate to management and the data owner",
+            "priority": "CRITICAL",
+            "requires_approval": false,
+            "severity": "high"
+        }
+    ]
+}

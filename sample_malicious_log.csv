@@ -1,0 +1,13 @@
+event_id,timestamp,asset_id,event_type,user,process,command,source_ip,destination_ip,technique
+EVT-M0001,2026-03-02 09:00:12,DC-01,authentication,CORP\jdoe,lsass.exe,4624 logon type 3 network logon for jdoe,10.10.20.11,10.10.10.5,
+EVT-M0002,2026-03-02 09:04:37,DC-01,process_creation,CORP\jdoe,winword.exe,winword.exe spawned child cmd.exe with macro payload,10.10.20.11,,T1204.002
+EVT-M0003,2026-03-02 09:05:02,DC-01,process_creation,CORP\jdoe,powershell.exe,powershell.exe -nop -w hidden -enc SQBFAFgAKABOAGUAdwAtAE8AYgBqAGUAYwB0AA==,10.10.20.11,,T1059.001
+EVT-M0004,2026-03-02 09:06:44,DC-01,process_access,SYSTEM,rundll32.exe,rundll32.exe opened handle to lsass.exe memory 0x1010,10.10.20.11,,T1003.001
+EVT-M0005,2026-03-02 09:06:51,DC-01,credential_dump,SYSTEM,mimikatz.exe,mimikatz sekurlsa::logonpasswords invoked against LSASS,10.10.20.11,,T1003.001
+EVT-M0006,2026-03-02 09:07:20,DC-01,registry_access,SYSTEM,reg.exe,reg.exe save HKLM\SAM C:\Windows\Temp\sam.save,10.10.20.11,,T1003.002
+EVT-M0007,2026-03-02 09:12:08,FS-01,authentication,CORP\administrator,lsass.exe,4624 logon type 3 for administrator originating from DC-01,10.10.10.5,10.10.30.7,T1078
+EVT-M0008,2026-03-02 09:12:41,FS-01,network_connection,CORP\administrator,svchost.exe,SMB connection to ADMIN$ share on FS-01,10.10.10.5,10.10.30.7,T1021.002
+EVT-M0009,2026-03-02 09:13:15,FS-01,service_creation,CORP\administrator,services.exe,Remote service PSEXESVC created for remote execution,10.10.10.5,,T1543.003
+EVT-M0010,2026-03-02 09:18:30,FS-01,discovery,CORP\administrator,net.exe,net group Domain Admins /domain,10.10.10.5,,T1087.002
+EVT-M0011,2026-03-02 09:22:55,FS-01,file_access,CORP\administrator,7z.exe,7z.exe a C:\Windows\Temp\dump.7z \\FS-01\Finance\*,10.10.10.5,,T1560.001
+EVT-M0012,2026-03-02 09:27:19,FS-01,network_connection,CORP\administrator,7z.exe,Outbound HTTPS POST 220MB from 7z.exe to 185.199.110.153,10.10.10.5,185.199.110.153,T1041
