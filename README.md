@@ -4,7 +4,7 @@
 
 <img src="./assets/banner.png" alt="NEXUS IR — Adaptive Incident Response Platform" width="100%">
 
-### AI-Powered Adaptive Incident Response Using MITRE ATT&CK
+### Adaptive Incident Response Using MITRE ATT&CK
 
 **Predict adversary tactics. Prioritize incidents intelligently. Generate context-aware incident response playbooks.**
 
