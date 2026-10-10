@@ -6,11 +6,11 @@
 <style>
 :root{color-scheme:dark;--bg:#05020d;--p:#0c0719;--p2:#120a28;--bd:#2a1a55;--ac:#7c3aed;--ac2:#a78bfa;--pk:#d946ef;--tx:#ece8f8;--mu:#8a82a6;--r:#ef4444;--o:#f97316;--y:#eab308;--g:#22c55e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;color:var(--tx);font:13px 'Space Grotesk',system-ui,sans-serif;min-height:100vh;background:radial-gradient(900px 500px at 80% -5%,#2b0f66 0,transparent 60%),radial-gradient(700px 500px at 0 100%,#1a0a40 0,transparent 60%),var(--bg)}
+body{margin:0;color:var(--tx);font:13px 'Space Grotesk',system-ui,sans-serif;min-height:100vh;min-height:100dvh;overflow-x:hidden;background:radial-gradient(900px 500px at 80% -5%,#2b0f66 0,transparent 60%),radial-gradient(700px 500px at 0 100%,#1a0a40 0,transparent 60%),var(--bg)}
 a{color:inherit;text-decoration:none}.mono{font-family:'JetBrains Mono',monospace}
 svg{display:block;flex:none}
-.app{display:grid;grid-template-columns:168px 1fr;min-height:100vh}
-nav{background:linear-gradient(#0a0516,#07030f);border-right:1px solid var(--bd);padding:14px 10px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:2px}
+.app{display:grid;grid-template-columns:168px 1fr;min-height:100vh;min-height:100dvh}
+nav{background:linear-gradient(#0a0516,#07030f);border-right:1px solid var(--bd);padding:14px 10px;position:sticky;top:0;height:100vh;height:100dvh;display:flex;flex-direction:column;gap:2px}
 .logo{display:flex;gap:8px;align-items:center;font-weight:700;letter-spacing:.12em;font-size:12px;padding:2px 6px 16px;color:#fff}.logo svg{color:var(--ac2)}.logo i{color:var(--ac2);font-style:normal}
 nav a{display:flex;gap:10px;align-items:center;padding:9px 10px;border-radius:7px;color:var(--mu);font-size:12.5px}
 nav a:hover{color:#fff;background:#150c2e}
@@ -24,7 +24,7 @@ h1{font-size:19px;margin:0;font-weight:600}.sub{color:var(--mu);margin:3px 0 0;f
 .mb{display:none;place-items:center;width:34px;height:34px;border-radius:7px;background:#0d0720;border:1px solid var(--bd);color:#fff;cursor:pointer;font-size:16px}.ov{display:none;position:fixed;inset:0;background:#000a;z-index:40}nav{overflow-y:auto}.ava{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#a78bfa,#f0abfc);display:grid;place-items:center;color:#2a0f5e;font-weight:700}
 .card{background:linear-gradient(160deg,rgba(24,13,52,.85),rgba(10,6,22,.92));border:1px solid var(--bd);border-radius:10px;padding:13px;min-width:0;box-shadow:0 0 24px #4c1d9522}
 .card h3{margin:0 0 10px;font-size:12.5px;font-weight:600;display:flex;justify-content:space-between}.card h3 a{color:var(--ac2);font-weight:400;font-size:11px}
-.grid{display:grid;gap:12px}.r5{grid-template-columns:repeat(5,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.gm{grid-template-columns:1fr 330px}.g2{grid-template-columns:1fr 1fr}.gf{grid-template-columns:1fr 1.1fr}
+.grid{display:grid;gap:12px}.r5{grid-template-columns:repeat(5,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g6{grid-template-columns:repeat(6,1fr)}.gm{grid-template-columns:1fr 330px}.g2{grid-template-columns:1fr 1fr}.gf{grid-template-columns:1fr 1.1fr}
 .mt{margin-top:12px}
 .kpi{border-color:#5b34d6;box-shadow:0 0 18px #7c3aed44,inset 0 0 18px #7c3aed1a}.kpi small{color:var(--mu);font-size:11px}.kpi b{display:block;font-size:26px;font-weight:500;margin-top:5px}.kpi b span{font-size:11px;margin-left:6px}.up{color:var(--g)}.dn{color:var(--r)}
 .b{padding:2px 8px;border-radius:4px;font-size:10.5px;font-weight:600;display:inline-block}
@@ -41,15 +41,15 @@ input.in{width:100%;background:#0b0618;border:1px solid var(--bd);border-radius:
 .row2{display:flex;gap:14px;align-items:center}.lg div{display:flex;justify-content:space-between;gap:14px;font-size:11px;margin:3px 0;color:#cfc8e8}.lg b{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px}
 .feed>div{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid #170e33;align-items:flex-start}.dot{width:22px;height:22px;border-radius:50%;background:#4a1420;color:#ff6b7a;display:grid;place-items:center;flex:none}
 .feed small{color:var(--mu)}
-.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;position:relative;overflow:hidden}
-.hero .l{padding:40px 6vw;z-index:2}.hero .gl{position:relative;height:100vh}.hero canvas,.gl canvas{width:100%;height:100%;position:absolute;inset:0}
+.hero{min-height:100vh;min-height:100dvh;display:grid;grid-template-columns:1fr 1fr;align-items:center;position:relative;overflow:hidden}
+.hero .l{padding:40px 6vw;z-index:2}.hero .gl{position:relative;height:100vh;height:100dvh}.hero canvas,.gl canvas{width:100%;height:100%;position:absolute;inset:0}
 .brand{display:flex;align-items:center;gap:12px;font-size:30px;letter-spacing:.2em;font-weight:500;margin-bottom:6px}.brand i{color:var(--ac2);font-style:normal}
 .cap{color:var(--mu);letter-spacing:.2em;font-size:10px;margin-bottom:34px}
 .hl{font-size:clamp(30px,4.2vw,52px);line-height:1.05;font-weight:600;letter-spacing:.04em;margin:0;background:linear-gradient(90deg,#c084fc,#a78bfa 60%,#818cf8);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hl2{font-size:clamp(22px,2.8vw,34px);font-weight:500;margin:4px 0 16px}
 .fl{position:absolute;font-size:9px;letter-spacing:.12em;color:#d8d0f5;z-index:3;padding-bottom:3px;border-bottom:1px solid #7c3aed99}
 .foot{position:absolute;bottom:18px;left:6vw;font-size:10px;letter-spacing:.2em;color:var(--mu);z-index:2}
-.lgn{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;position:relative;overflow:hidden}.lgn .l{padding:6vh 5vw;display:flex;flex-direction:column;justify-content:center;gap:12px;z-index:2;max-width:560px}
+.lgn{min-height:100vh;min-height:100dvh;display:grid;grid-template-columns:1fr 1fr;position:relative;overflow:hidden}.lgn .l{padding:6vh 5vw;display:flex;flex-direction:column;justify-content:center;gap:12px;z-index:2;max-width:560px}
 .fld{display:flex;gap:10px;align-items:center;background:#0b0618;border:1px solid var(--bd);border-radius:8px;padding:12px;color:var(--mu)}.fld input{background:none;border:0;color:var(--tx);font:inherit;width:100%;outline:0}
 .role{background:#0c0719;border:1px solid var(--bd);border-radius:7px;padding:9px;text-align:center;cursor:pointer;font-size:12px}.role small{display:block;color:var(--mu);font-size:10px}.role:hover{border-color:var(--ac2)}
 .st div{display:flex;justify-content:space-between;margin:7px 0;font-size:11px}.st b{color:var(--g);font-weight:400}.st i{display:inline-block;width:7px;height:7px;background:var(--g);border-radius:50%;margin-right:8px;box-shadow:0 0 8px var(--g)}
@@ -62,11 +62,13 @@ input.in{width:100%;background:#0b0618;border:1px solid var(--bd);border-radius:
 .tl>div{display:flex;gap:12px;padding:9px 0;position:relative}.tl>div:before{content:"";position:absolute;left:5px;top:24px;bottom:-9px;width:1px;background:#4a3a8a}.tl i{width:11px;height:11px;border-radius:50%;border:2px solid #a78bfa;background:#0c0719;margin-top:4px;flex:none}.tl small{color:var(--mu)}
 .pb{display:flex;align-items:center;gap:10px;padding:9px 10px;margin-bottom:6px;border:1px solid var(--bd);border-radius:7px;background:#0b0618;justify-content:space-between}
 .crit{width:20px;height:20px;border-radius:4px;display:inline-grid;place-items:center;font-weight:700;font-size:11px}
-@media(max-width:980px){.app{grid-template-columns:1fr}nav{position:fixed;left:0;top:0;bottom:0;width:210px;z-index:50;transform:translateX(-100%);transition:transform .25s}nav.open{transform:none;box-shadow:0 0 60px #000}.mb{display:inline-grid}.ov.open{display:block}.r5,.g4,.g3,.gm,.g2,.gf{grid-template-columns:1fr 1fr}.hero,.lgn{grid-template-columns:1fr}.hero .gl{height:50vh;position:absolute;inset:0;opacity:.45}.tac{grid-template-columns:repeat(4,1fr)}}
-@media(max-width:600px){.r5,.g4,.g3,.gm,.g2,.gf{grid-template-columns:1fr}main{padding:12px}.lgn canvas{opacity:.3}}
-/* global 150% zoom (vh values compensated so full-height panes still fit) */
-html{zoom:1.5}
-.app{min-height:66.67vh}nav{height:66.67vh}.hero,.lgn{min-height:66.67vh}.hero .gl{height:66.67vh}
+/* 150% desktop zoom (vh values compensated so full-height panes still fit). Scoped to desktop only so mobile renders 1:1. */
+@media(min-width:981px){html{zoom:1.5}body{min-height:66.67vh}.app{min-height:66.67vh}nav{height:66.67vh}.hero,.lgn{min-height:66.67vh}.hero .gl{height:66.67vh}}
+/* tablet */
+@media(max-width:980px){.app{grid-template-columns:1fr !important}nav{position:fixed;left:0;top:0;bottom:0;width:210px;z-index:50;transform:translateX(-100%);transition:transform .25s}nav.open{transform:none;box-shadow:0 0 60px #000}.mb{display:inline-grid}.ov.open{display:block}.r5,.g4,.g3,.g6,.gm,.g2,.gf{grid-template-columns:1fr 1fr !important}.hero,.lgn{grid-template-columns:1fr !important}.hero .gl{height:50vh;position:absolute;inset:0;opacity:.45}.tac{grid-template-columns:repeat(4,1fr) !important}}
+/* phone */
+@media(max-width:600px){.r5,.g4,.g3,.g6,.gm,.g2,.gf{grid-template-columns:1fr !important}main{padding:12px}.lgn canvas{opacity:.3}.tac{grid-template-columns:repeat(2,1fr) !important}.card{padding:11px}}
+@media(max-width:420px){.brand{font-size:24px}.kpi b{font-size:22px}}
 </style></head><body><div id="root"></div>
 <script>
 const $=s=>document.querySelector(s);
@@ -203,7 +205,7 @@ Object.assign(P,{
     const sevTot=sevRows.reduce((a,[,v])=>a+v,0)||1;
     const feed=feedCard(list.incidents);
     const kpis=dashKpiHTML(s);
-    const body=`<div class="grid r5" id="dashKpis">${kpis}</div><div class="grid gm mt"><div class="card" style="padding:0;height:290px;position:relative;overflow:hidden"><canvas data-g='{"flat":1}' style="position:absolute;inset:0;width:100%;height:100%"></canvas></div><div class="card feed" id="dashFeed">${feed}</div></div><div class="grid g3 mt" style="grid-template-columns:1.1fr 1.1fr .9fr"><div class="card"><h3>Threat Activity</h3>${area()}</div><div class="card"><h3>Tactic Distribution</h3><div class="row2">${tdist.length?donut(tdist,"",110,72)+legend(tdist):'<span style="color:var(--mu)">No analyzed incidents yet.</span>'}</div></div><div class="card"><h3>Severity Distribution</h3>${sevRows.map(([n,v,c])=>`<div style="display:flex;align-items:center;gap:10px;margin:13px 0;font-size:11px"><span style="width:50px">${n}</span><div class="bar" style="flex:1;height:8px"><i style="width:${(v/sevTot*100).toFixed(0)}%;background:${c};box-shadow:0 0 10px ${c}"></i></div><span>${(v/sevTot*100).toFixed(0)}%</span></div>`).join("")}</div></div>`;
+    const body=`<div class="grid r5" id="dashKpis">${kpis}</div><div class="grid gm mt"><div class="card" style="padding:0;height:290px;position:relative;overflow:hidden"><canvas data-g='{"flat":1}' style="position:absolute;inset:0;width:100%;height:100%"></canvas></div><div class="card feed" id="dashFeed">${feed}</div></div><div class="grid g3 mt"><div class="card"><h3>Threat Activity</h3>${area()}</div><div class="card"><h3>Tactic Distribution</h3><div class="row2">${tdist.length?donut(tdist,"",110,72)+legend(tdist):'<span style="color:var(--mu)">No analyzed incidents yet.</span>'}</div></div><div class="card"><h3>Severity Distribution</h3>${sevRows.map(([n,v,c])=>`<div style="display:flex;align-items:center;gap:10px;margin:13px 0;font-size:11px"><span style="width:50px">${n}</span><div class="bar" style="flex:1;height:8px"><i style="width:${(v/sevTot*100).toFixed(0)}%;background:${c};box-shadow:0 0 10px ${c}"></i></div><span>${(v/sevTot*100).toFixed(0)}%</span></div>`).join("")}</div></div>`;
     return shell("dashboard","SOC COMMAND CENTER","Real-Time Threat Intelligence & Adaptive Response",body);
   },
 
@@ -286,7 +288,7 @@ Object.assign(P,{
     const fiHtml=fi.map(r=>`<div style="margin:7px 0;font-size:11px">${r.feature}<span style="float:right;color:var(--mu)">${r.importance.toFixed(3)}</span><div class="bar"><i style="width:${(r.importance/fiMax*100).toFixed(0)}%;background:#a855f7"></i></div></div>`).join("")||'<div style="color:var(--mu)">—</div>';
     const sv=a.static_vs_adaptive||{};
     const svHtml=`<div class="card mt"><h3>Static vs Adaptive Ordering</h3><div style="display:flex;gap:20px;font-size:12px;margin-bottom:10px;flex-wrap:wrap"><span>Combinations: <b>${sv.combinations||0}</b></span><span>Reordered: <b>${sv.changed||0}</b></span><span>Change rate: <b>${sv.change_rate!=null?Math.round(sv.change_rate*100)+"%":"—"}</b></span></div><div class="tw"><table><tr><th>Tactic<th>Criticality<th>Changed<th>Static first<th>Adaptive first</tr>${(sv.rows||[]).map(r=>`<tr><td>${r.tactic}<td>${r.asset_criticality}<td>${r.changed?'<span class="b Low">Yes</span>':'<span class="b Medium">No</span>'}<td>${r.static_first||"—"}<td>${r.adaptive_first||"—"}</tr>`).join("")}</table></div></div>`;
-    const body=`<div class="grid" style="grid-template-columns:repeat(6,1fr)">${kpis.map(([l,v])=>kpi(l,v,"")).join("")}</div><div class="grid g3 mt"><div class="card"><h3>Confusion Matrix</h3>${cmHtml}</div><div class="card"><h3>Feature Importance</h3>${fiHtml}</div><div class="card"><h3>Model</h3><div class="pb"><span>Name</span><b>${a.model&&a.model.name||"—"}</b></div><div class="pb"><span>Version</span><b>${a.model&&a.model.version||"—"}</b></div><div class="pb"><span>Classes</span><b>${(m.classes||[]).length}</b></div><div class="pb"><span>Features</span><b>${m.n_features!=null?m.n_features:"—"}</b></div><div class="pb"><span>Train / Test</span><b>${m.n_train!=null?m.n_train:"—"} / ${m.n_test!=null?m.n_test:"—"}</b></div></div></div>${svHtml}`;
+    const body=`<div class="grid g6">${kpis.map(([l,v])=>kpi(l,v,"")).join("")}</div><div class="grid g3 mt"><div class="card"><h3>Confusion Matrix</h3>${cmHtml}</div><div class="card"><h3>Feature Importance</h3>${fiHtml}</div><div class="card"><h3>Model</h3><div class="pb"><span>Name</span><b>${a.model&&a.model.name||"—"}</b></div><div class="pb"><span>Version</span><b>${a.model&&a.model.version||"—"}</b></div><div class="pb"><span>Classes</span><b>${(m.classes||[]).length}</b></div><div class="pb"><span>Features</span><b>${m.n_features!=null?m.n_features:"—"}</b></div><div class="pb"><span>Train / Test</span><b>${m.n_train!=null?m.n_train:"—"} / ${m.n_test!=null?m.n_test:"—"}</b></div></div></div>${svHtml}`;
     return shell("analytics","Analytics & Model Performance","Evaluation metrics and security analytics",body);
   },
 
